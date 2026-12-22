@@ -10,7 +10,6 @@ class WhoisDomainExpirationPingTest extends \PHPUnit\Framework\TestCase
     {
         $ping = $this->createPing($threshold);
         $method = new \ReflectionMethod($ping, 'checkDate');
-        $method->setAccessible(true);
 
         $error = null;
         $this->assertTrue($method->invokeArgs($ping, [$response, &$error]));
@@ -29,7 +28,6 @@ class WhoisDomainExpirationPingTest extends \PHPUnit\Framework\TestCase
     {
         $ping = $this->createPing('+10 days');
         $method = new \ReflectionMethod($ping, 'checkDate');
-        $method->setAccessible(true);
 
         $response = 'Expiration Date: 2020-01-01T00:00:00Z';
         $error = null;
@@ -43,7 +41,6 @@ class WhoisDomainExpirationPingTest extends \PHPUnit\Framework\TestCase
     {
         $ping = $this->createPing('+1 day');
         $method = new \ReflectionMethod($ping, 'checkDate');
-        $method->setAccessible(true);
 
         $error = null;
         $this->assertFalse($method->invokeArgs($ping, ['No expiry listed', &$error]));

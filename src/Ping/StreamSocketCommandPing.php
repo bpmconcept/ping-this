@@ -18,7 +18,7 @@ class StreamSocketCommandPing extends AbstractPing
      *                        User has access to 1 variable: response.
      * @param $timeout        Connection timeout
      */
-    public function __construct(int $frequency, string $socket, string $command = null, $expression = null, int $timeout = 3)
+    public function __construct(int $frequency, string $socket, ?string $command = null, $expression = null, int $timeout = 3)
     {
         parent::__construct($frequency);
 

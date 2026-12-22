@@ -18,7 +18,6 @@ class NetworkPingTest extends \PHPUnit\Framework\TestCase
         $payload = 'test-payload';
 
         $buildPacket = new \ReflectionMethod(NetworkPing::class, 'buildPacket');
-        $buildPacket->setAccessible(true);
         $packet = $buildPacket->invoke($ping, 0x1337, 0x0001, $payload);
 
         $this->assertSame(8 + strlen($payload), strlen($packet));
@@ -33,7 +32,6 @@ class NetworkPingTest extends \PHPUnit\Framework\TestCase
         $this->assertSame(0x0001, $unpacked['sequence']);
 
         $checksumMethod = new \ReflectionMethod(NetworkPing::class, 'checksum');
-        $checksumMethod->setAccessible(true);
         $expectedChecksum = $checksumMethod->invoke(
             $ping,
             pack('C2n3', 8, 0, 0, 0x1337, 0x0001) . $payload
@@ -50,7 +48,6 @@ class NetworkPingTest extends \PHPUnit\Framework\TestCase
         $payload = 'icmp-response';
 
         $checksumMethod = new \ReflectionMethod(NetworkPing::class, 'checksum');
-        $checksumMethod->setAccessible(true);
         $icmpHeader = pack('C2n3', 0, 0, 0, $identifier, $sequence);
         $checksum = $checksumMethod->invoke($ping, $icmpHeader . $payload);
         $icmpHeader = pack('C2n3', 0, 0, $checksum, $identifier, $sequence);
@@ -59,7 +56,6 @@ class NetworkPingTest extends \PHPUnit\Framework\TestCase
         $buffer = $ipHeader . $icmpHeader . $payload;
 
         $isMatching = new \ReflectionMethod(NetworkPing::class, 'isMatchingEchoReply');
-        $isMatching->setAccessible(true);
 
         $this->assertTrue($isMatching->invoke($ping, $buffer, $identifier, $sequence));
     }
@@ -72,7 +68,6 @@ class NetworkPingTest extends \PHPUnit\Framework\TestCase
         $payload = 'icmp-response';
 
         $checksumMethod = new \ReflectionMethod(NetworkPing::class, 'checksum');
-        $checksumMethod->setAccessible(true);
         $icmpHeader = pack('C2n3', 0, 0, 0, $identifier, $sequence);
         $checksum = $checksumMethod->invoke($ping, $icmpHeader . $payload);
         $icmpHeader = pack('C2n3', 0, 0, $checksum, $identifier + 1, $sequence);
@@ -81,7 +76,6 @@ class NetworkPingTest extends \PHPUnit\Framework\TestCase
         $buffer = $ipHeader . $icmpHeader . $payload;
 
         $isMatching = new \ReflectionMethod(NetworkPing::class, 'isMatchingEchoReply');
-        $isMatching->setAccessible(true);
 
         $this->assertFalse($isMatching->invoke($ping, $buffer, $identifier, $sequence));
     }

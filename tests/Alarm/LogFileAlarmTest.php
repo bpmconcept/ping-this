@@ -10,16 +10,13 @@ class LogFileAlarmTest extends \PHPUnit\Framework\TestCase
         $dispatcher = new LogFileAlarm($file);
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage(sprintf('Cannot open %s, file is already in used', $file));
-
-        set_error_handler(static function ($severity, $message): bool {
-            throw new \RuntimeException($message);
-        });
+        $this->expectExceptionMessage(sprintf('Cannot open %s, file is already in use', $file));
 
         try {
             new LogFileAlarm($file);
         } finally {
-            restore_error_handler();
+            unset($dispatcher);
+            unlink($file);
         }
     }
 }

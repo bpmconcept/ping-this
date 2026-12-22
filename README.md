@@ -72,6 +72,7 @@ Name                            | Description
 HttpPing                        | Sends a HTTP request and checks only the returned code
 WebScraperPing                  | Sends a HTTP request and get back a [Response](https://symfony.com/doc/current/components/browser_kit.html), along with a [Crawler](https://symfony.com/doc/current/components/dom_crawler.html) instance
 WhoisDomainExpirationPing       | Queries WHOIS to ensure a domain expiration date stays beyond a threshold
+RdapDomainExpirationPing        | Queries an RDAP server over HTTP and checks the domain expiration date
 
 ### Mails
 

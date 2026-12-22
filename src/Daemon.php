@@ -107,7 +107,7 @@ class Daemon
         }
     }
 
-    protected function log(string $message, int $color = null)
+    protected function log(string $message, ?int $color = null)
     {
         if ($this->debug) {
             if ($color !== null && $this->colors) {
